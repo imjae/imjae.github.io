@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { articleSourceHash } from '../../lib/sketch-source.server.mjs';
 import { getArticles, articleUrl, formatDate, readingTime, dateBasisLabel, type Article } from '../../lib/articles';
-import { getTopic, kinds, seriesTitle } from '../../data/site';
+import { getTopic, kinds, seriesEntryTitle, seriesTitle } from '../../data/site';
 import { managedPostSlugs, managedPostUrl } from '../../lib/managed-posts.server.mjs';
 import { privateAuthoring } from '../../lib/authoring.server.mjs';
 import { articleSourcePath } from '../../lib/github-authoring.mjs';
@@ -17,6 +17,9 @@ if (managedSlug) return Astro.redirect(managedPostUrl(managedSlug));
 if (!article) throw new Error('글을 찾을 수 없습니다.');
 const { Content, headings } = await render(article);
 const topic = getTopic(article.data.topic);
+const sampleTitle = article.data.series === 'd3d12-hello-world'
+  ? article.data.title.match(/^(D3D12HelloWorld_\d+_)(.+)$/)
+  : null;
 const series = article.data.series ? (await getArticles()).filter((entry) => entry.data.series === article.data.series).sort((a,b) => (a.data.order ?? 99) - (b.data.order ?? 99)) : [];
 ---
 <BaseLayout title={article.data.title} description={article.data.description} active={article.data.topic} noindex={article.data.draft} editFile={article.filePath} reading>
@@ -24,7 +27,7 @@ const series = article.data.series ? (await getArticles()).filter((entry) => ent
   <header class="article-header" style={`--topic-color:${topic.color}`}>
     <div class="breadcrumb"><a href="/writing/">글 모아보기</a><span>/</span><a href={`/topics/${topic.id}/`}>{topic.title}</a>{topic.id === 'study' && article.data.series && <><span>/</span><a href={`/series/${article.data.series}/`}>{seriesTitle(article.data.series)}</a></>}</div>
     <p class="eyebrow">{topic.english} / {kinds[article.data.kind]}{article.data.project ? ` / ${article.data.project.toUpperCase()}` : ''}</p>
-    <h1>{article.data.title}</h1><p class="article-description">{article.data.description}</p>
+    <h1>{sampleTitle ? <>{sampleTitle[1]}<wbr />{sampleTitle[2]}</> : article.data.title}</h1><p class="article-description">{article.data.description}</p>
     <div class="article-byline"><strong>imjae</strong><time datetime={article.data.date} title={dateBasisLabel(article.data.dateBasis)}>{article.data.dateBasis === 'notion' ? '노션 원문 ' : article.data.dateBasis === 'commit' ? '작업 기록 ' : ''}{formatDate(article.data.date)}</time><span>{readingTime(article)}분 읽기</span>{article.data.updated && <span>수정 {formatDate(article.data.updated)}</span>}</div>
     <div class="tag-list">{article.data.tags.map((tag) => <a href={`/writing/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>
     {privateAuthoring && <p class="article-visibility"><a href={`/notes/edit/?import=${encodeURIComponent(articleSourcePath(article.filePath))}`}>공개·비공개 전환 관리 →</a></p>}
@@ -34,13 +37,14 @@ const series = article.data.series ? (await getArticles()).filter((entry) => ent
       <a href="/topics/reading/">{topic.title} 목록 →</a>
     </aside>}
   </header>
-  <div class="article-body-layout"><div class="article-main"><article class="prose" data-sketch-source={articleSourceHash(article.filePath)}><Content /></article>
-    {series.length > 1 && article.data.series && <section class="series-panel" aria-label="같은 시리즈"><h2><a href={`/series/${article.data.series}/`}>{seriesTitle(article.data.series)}</a></h2><ol>{series.map((entry,index) => <li class:list={{ current: entry.id === article.id }}><span>{String(index+1).padStart(2,'0')}</span><a href={articleUrl(entry)} aria-current={entry.id === article.id ? 'page' : undefined}>{entry.data.title}</a></li>)}</ol></section>}
+  <div class="article-body-layout"><div class="article-main" data-project={article.data.project}><article class="prose" data-sketch-source={articleSourceHash(article.filePath)}><Content /></article>
+    {series.length > 1 && article.data.series && <section class="series-panel" aria-label="같은 시리즈"><h2><a href={`/series/${article.data.series}/`}>{seriesTitle(article.data.series)}</a></h2><ol>{series.map((entry,index) => <li class:list={{ current: entry.id === article.id }}><span>{String(index+1).padStart(2,'0')}</span><a href={articleUrl(entry)} aria-current={entry.id === article.id ? 'page' : undefined}>{seriesEntryTitle(entry.data.series, entry.data.title)}</a></li>)}</ol></section>}
     <a class="back-to-writing" href="/writing/">← 글 모아보기</a>
   </div>{headings.some((heading) => heading.depth === 2) && <nav class="toc" aria-label="이 글의 목차"><p>ON THIS PAGE</p><ol>{headings.filter((heading) => heading.depth === 2 || heading.depth === 3).map((heading) => <li class={`depth-${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>}</div>
 </BaseLayout>
 <style>
   .article-main { min-width: 0; }
+  [data-project="d3d12-renderer"] :global(table) { overflow-wrap: anywhere; word-break: keep-all; }
   .reading-summary{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:4px;font-size:15px;line-height:1.9;overflow-wrap:anywhere}.reading-summary>p{margin:0 0 12px}.reading-summary>div{border-left:2px solid #c7b3a4;padding-left:14px;margin:16px 0}.reading-summary>div p{white-space:pre-line;margin:5px 0 0}.reading-note-label{color:#8a685e;font-size:12px}.reading-summary>a{color:var(--green);font-size:14px}
 </style>
 <script>

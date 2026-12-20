@@ -4,10 +4,13 @@ description: "HelloTriangle 샘플의 루트 시그니처, 셰이더, 입력 레
 slug: "hellotriangle"
 date: "2026-11-19"
 dateBasis: "notion"
-updated: "2026-11-23"
+updated: "2026-12-20"
 topic: "graphics"
 kind: "note"
 tags: ["Direct3D 12"]
+project: "d3d12-renderer"
+series: "d3d12-hello-world"
+order: 2
 draft: false
 ---
 
@@ -497,7 +500,7 @@ D3D12_INPUT_ELEMENT_DESC inputElementDescs[] =
 
 이제 DrawInstanced 함수이다. 이 함수의 경우 순서대로 각각 인스턴스 하나에 사용할 정점의 수, 그리고 그릴 인스턴스의 수, 시작 정점 인덱스, 시작 인스턴스 인덱스이다. 각각 3, 1, 0, 0 이 전달됐다.
 
-첫 번째 두 번째 인자의 경우 명확하다. 세 번째인 시작 정점 인덱스의 경우 설정된 정점버퍼의 버텍스중 설정한 인덱스부터 차례로 사용한다는 뜻이다. 지금 이 프로젝트의 경우 1을 할당할 경우 정점 데이터가 3개만 세팅되어 있기 때문에 마지막점은 0,0 위치에 색도 지정되지 않아 검은색으로 출력된다.
+첫 번째, 두 번째 인자의 경우 명확하다. 세 번째인 시작 정점 인덱스의 경우 설정한 인덱스부터 정점을 차례로 사용한다는 뜻이다. 지금 이 프로젝트에서 이 값만 1로 바꾼다고 가정해 보자. 1, 2, 3번 정점을 읽게 되는데 정점 버퍼에는 0, 1, 2번만 들어 있다. 따라서 마지막 정점은 앞에서 설정한 정점 버퍼 뷰의 범위를 벗어난다.
 
 네 번째 인자의 경우 StartInstanceLocation 으로 인스턴스 데이터의 시작 위치를 지정한다. 이 인스턴스 데이터에는 위치값이나 컬러와같은 데이터가 들어갈 수 있는데 해당 프로젝트에서는 아직 사용하지 않기 때문에 0 값을 넘기고 무시한다.
 
@@ -508,4 +511,6 @@ m\_commandList->ResourceBarrier 로 현재 백 버퍼의 상태를 렌더 타깃
 ## 4. OnDestroy()
 
 HelloWindow와 같다.
+
+[← D3D12 Renderer](/portfolio/d3d12-renderer/#samples)
 

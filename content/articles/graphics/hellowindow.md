@@ -4,15 +4,19 @@ description: "DXSample과 D3D12HelloWindow의 초기화, GPU 명령 기록·제�
 slug: "hellowindow"
 date: "2026-11-17"
 dateBasis: "notion"
+updated: "2026-12-20"
 topic: "graphics"
 kind: "note"
 tags: ["Direct3D 12"]
+project: "d3d12-renderer"
+series: "d3d12-hello-world"
+order: 1
 draft: false
 ---
 
 ## 서론
 
-시작하기 앞서 Microsoft 에서 제공하는 <a href="https://app.notion.com/p/41b3b61361d1806a8756f607df0e54f2#41c3b61361d18065b9e3d24842fec913" aria-label="원문의 링크 미리보기"></a> 의 샘플 코드를 활용해 Direct3D 12 를 공부해 나간다는 것을 알리고 싶다.
+시작하기 앞서 Microsoft에서 제공하는 [D3D12HelloWorld](https://github.com/microsoft/DirectX-Graphics-Samples/tree/68a2b1e97f71642924e74c7757ca21756ad221b5/Samples/Desktop/D3D12HelloWorld)의 샘플 코드를 활용해 Direct3D 12를 공부해 나간다는 것을 알리고 싶다.
 
 앞으로 반복적으로 사용할 DXSample의 구조를 살펴보는 시간이기 때문에 한줄한줄 꼼꼼하게 분석해 나가기로 한다.
 
@@ -439,4 +443,6 @@ m_frameIndex = m_swapChain->GetCurrentBackBufferIndex();
 그리고 CloseHandle 함수를 사용해 생성 했던 펜스 이벤트 핸들도 닫아준다.
 
 GPU 작업 완료 확인 → 이벤트 핸들 닫기 → 프로젝트 소멸
+
+[← D3D12 Renderer](/portfolio/d3d12-renderer/#samples)
 

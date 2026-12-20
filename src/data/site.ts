@@ -19,7 +19,17 @@ export const topics = [
 ] as const;
 
 export const kinds = { 'case-study': '구조 노트', devlog: '개발 기록', note: '기술 노트', reading: '읽기 노트' } as const;
-export const seriesTitle = (id: string) => id === 'dcb' ? 'DCB 개발 기록' : studyCourses.find(course => course.id === id)?.title ?? id.replaceAll('-', ' ');
+const seriesTitles = new Map([
+  ['dcb', 'DCB 개발 기록'],
+  ['d3d12-hello-world', 'D3D12HelloWorld 샘플 분석'],
+  ['d3d12-concepts', 'Direct3D 12 개념 정리'],
+]);
+export const seriesTitle = (id: string) => seriesTitles.get(id) ?? studyCourses.find(course => course.id === id)?.title ?? id.replaceAll('-', ' ');
+export function seriesEntryTitle(series: string | undefined, title: string) {
+  if (series === 'd3d12-hello-world') return title.replace(/^D3D12HelloWorld_\d+_/, '');
+  if (series === 'd3d12-concepts') return title.replace(/^Direct3D 12 · /, '');
+  return title;
+}
 export { dcbFeatures as cases } from './dcb-features.mjs';
 
 export const getTopic = (id: string) => topics.find((topic) => topic.id === id) ?? topics[4];

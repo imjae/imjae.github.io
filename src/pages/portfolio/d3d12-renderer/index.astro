@@ -1,11 +1,20 @@
 ---
 import ArticleCard from '../../../components/ArticleCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getArticles } from '../../../lib/articles';
+import { seriesEntryTitle, seriesTitle } from '../../../data/site';
+import { articleUrl, getArticles } from '../../../lib/articles';
 
 const description = 'C++과 HLSL로 만드는 Windows용 Direct3D 12 렌더러입니다. 프레임 동기화와 인스턴싱을 구현하고 같은 장면에서 성능을 비교합니다.';
-const articles = (await getArticles(false))
-  .filter((article) => article.data.project === 'd3d12-renderer')
+const articles = (await getArticles()).filter(article => article.data.project === 'd3d12-renderer');
+const sections = [
+  { id: 'samples', series: 'd3d12-hello-world' },
+  { id: 'concepts', series: 'd3d12-concepts' },
+].map(section => ({
+  ...section,
+  posts: articles.filter(article => article.data.series === section.series)
+    .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)),
+})).filter(section => section.posts.length);
+const devlogs = articles.filter(article => !sections.some(section => section.series === article.data.series))
   .sort((a, b) => a.data.date.localeCompare(b.data.date));
 ---
 <BaseLayout title="D3D12 Renderer" description={description} active="portfolio">
@@ -15,15 +24,53 @@ const articles = (await getArticles(false))
     <p>{description}</p>
     <p>AI 바이브 코딩 없이 렌더러의 설계, 구현, 디버깅을 직접 합니다.</p>
     <a class="source-link" href="https://github.com/imjae/d3d12-renderer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+    <nav class="post-nav" aria-label="D3D12 Renderer 글 목록">
+      <a href="#renderer-posts">개발 기록</a>
+      {sections.map(({ id, series }) => <a href={'#' + id}>{seriesTitle(series)}</a>)}
+    </nav>
   </header>
   <section aria-labelledby="renderer-posts">
     <div class="section-heading"><h2 id="renderer-posts">개발 기록</h2></div>
-    <div class="article-list">{articles.map((article) => <ArticleCard article={article} />)}</div>
+    <div class="article-list">{devlogs.map(article => <ArticleCard article={article} />)}</div>
   </section>
+  {sections.map(({id, series, posts}) => (
+    <section class="post-section" aria-labelledby={id}>
+      <div class="section-heading">
+        <h2 id={id}>{seriesTitle(series)}</h2>
+        <a href={'/series/' + series + '/'}>시리즈 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <ol>
+        {posts.map(article => (
+          <li data-entry={article.data.slug}>
+            <a href={articleUrl(article)}>
+              <span class="post-number">{String(article.data.order).padStart(2, '0')}</span>
+              <span>
+                <strong>{seriesEntryTitle(series, article.data.title)}</strong>
+                {article.data.draft && <span class="draft-label">초안 · 로컬</span>}
+                <span class="summary">{article.data.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
 </BaseLayout>
 <style>
   .back-link, .source-link { display: inline-block; color: var(--green); }
   .back-link { margin-bottom: 16px; font-size: 14px; }
   .source-link { margin-top: 12px; font-size: 15px; }
   .back-link:hover, .source-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .post-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; }
+  .post-nav a, .section-heading a { color: var(--green); font-size: 14px; }
+  .post-nav a:hover, .section-heading a:hover, li a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  h2 { scroll-margin-top: 24px; }
+  .post-section { margin-top: 48px; }
+  .post-section .section-heading { flex-wrap: wrap; gap: 8px 20px; }
+  ol { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: 2rem minmax(0,1fr); padding: 18px 0; overflow-wrap: anywhere; }
+  .post-number { font: 12px/2 var(--mono); color: var(--muted); }
+  strong { font-size: 18px; line-height: 1.5; }
+  .summary { display: block; margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.8; word-break: keep-all; }
 </style>
