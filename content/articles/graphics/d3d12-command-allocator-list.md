@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · CommandAllocator와 CommandList"
-description: "명령 할당자와 명령 리스트가 각각 보관하는 내용과 두 객체의 Reset을 호출할 수 있는 시점을 비교합니다."
+description: "명령을 기록하기 직전에 Reset() 함수가 연달아 두 번 호출된다. 명령 할당자와 명령 리스트는 각각 무엇을 저장하고 언제 다시 사용할 수 있을까?"
 slug: "d3d12-command-allocator-list"
 date: "2026-12-20"
 dateBasis: "authored"

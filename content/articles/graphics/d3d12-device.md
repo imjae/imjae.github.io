@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · Device"
-description: "D3D12CreateDevice의 첫 번째 인자에 어댑터를 넘기는 경우와 nullptr을 넘기는 경우를 비교하고, 디바이스를 통해 어떤 객체를 생성하는지 살펴봅니다."
+description: "D3D12CreateDevice() 함수의 첫 번째 인자에 어댑터 대신 nullptr을 넘겨주면 어떻게 될까? 디바이스를 생성하고 해당 디바이스로 어떤 객체들을 만드는지 살펴보자."
 slug: "d3d12-device"
 date: "2026-12-08"
 dateBasis: "notion"

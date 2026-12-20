@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · Root Signature"
-description: "삼각형의 밝기를 바꾸는 상수 버퍼와 텍스처를 읽는 정적 샘플러를 예로 들어 HLSL 레지스터와 루트 매개변수의 관계를 살펴봅니다."
+description: "HLSL에서 b0에 선언한 상수 버퍼는 어디에서 연결해 주는 것일까? 삼각형의 밝기를 바꿔 보고 텍스처를 읽을 때 사용하는 정적 샘플러도 살펴보자."
 slug: "d3d12-root-signature"
 date: "2026-11-21"
 dateBasis: "notion"

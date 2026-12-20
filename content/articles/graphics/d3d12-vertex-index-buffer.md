@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · Vertex Buffer와 Index Buffer"
-description: "정점과 인덱스를 버퍼에 복사한 뒤 DrawIndexedInstanced의 시작 위치를 바꿔 두 번째 삼각형을 그리는 과정을 따라갑니다."
+description: "사각형을 이루는 두 삼각형 중 두 번째 삼각형만 그리려면 DrawIndexedInstanced() 함수의 어느 인자를 바꿔 주어야 할까? 정점 배열과 인덱스 배열부터 확인해 보자."
 slug: "d3d12-vertex-index-buffer"
 date: "2026-12-20"
 dateBasis: "authored"

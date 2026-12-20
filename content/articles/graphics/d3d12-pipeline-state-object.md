@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · Pipeline State Object"
-description: "HelloTriangle의 PSO 생성 코드를 따라가며 초기화할 때 정하는 값과 그리기 명령을 기록할 때 지정하는 값을 구분합니다."
+description: "삼각형을 그리기 위한 설정 중 어느 부분을 PSO에 저장해 두는 것일까? HelloTriangle의 초기화 코드와 명령을 기록하는 코드를 비교해 보자."
 slug: "d3d12-pipeline-state-object"
 date: "2026-11-21"
 dateBasis: "notion"

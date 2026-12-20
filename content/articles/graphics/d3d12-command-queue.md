@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · CommandQueue"
-description: "명령 리스트에 그리기 명령을 기록한 뒤 큐에 제출하는 과정과 스왑 체인을 생성할 때 명령 큐를 넘기는 이유를 살펴봅니다."
+description: "그리기 명령은 명령 리스트에 기록하는데 스왑 체인을 생성할 때는 왜 명령 큐를 넘겨줄까? HelloWindow에서 명령을 기록하고 제출하는 과정을 따라가 보자."
 slug: "d3d12-command-queue"
 date: "2026-12-08"
 dateBasis: "notion"

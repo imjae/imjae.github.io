@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · Fence"
-description: "명령 큐에 Signal을 기록한 뒤 CPU가 GPU의 작업 완료를 확인하는 과정을 펜스 값과 이벤트를 따라 살펴봅니다."
+description: "명령 큐의 Signal() 함수를 호출한 시점에 GPU는 앞서 제출한 명령을 다 처리했을까? 펜스의 완료값과 CPU가 기다리는 시점을 확인해 보자."
 slug: "d3d12-fence"
 date: "2026-12-20"
 dateBasis: "authored"

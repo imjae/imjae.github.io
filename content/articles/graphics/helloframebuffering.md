@@ -1,6 +1,6 @@
 ---
 title: "D3D12HelloWorld_03_HelloFrameBuffering"
-description: "HelloTriangle과 비교해 명령 할당자가 두 개 필요한 이유와 MoveToNextFrame에서 어느 프레임의 펜스 값을 기다리는지 살펴봅니다."
+description: "앞서 HelloTriangle에서는 명령 할당자가 하나였다. 이번에는 왜 두 개가 필요한지 MoveToNextFrame() 함수에서 비교하는 펜스 값을 따라가며 살펴보자."
 slug: "helloframebuffering"
 date: "2026-11-23"
 dateBasis: "notion"

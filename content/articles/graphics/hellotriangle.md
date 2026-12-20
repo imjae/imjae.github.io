@@ -1,6 +1,6 @@
 ---
 title: "D3D12HelloWorld_02_HelloTriangle"
-description: "HelloTriangle 샘플의 루트 시그니처, 셰이더, 입력 레이아웃, PSO와 정점 버퍼를 살펴보고 삼각형을 그리는 명령의 연결을 정리합니다."
+description: "HelloWindow에서 배경색을 칠하고 난 후 삼각형을 하나 그려 보자. 정점의 위치와 색이 버텍스 셰이더에 전달되기까지 새로 추가된 부분부터 살펴보기로 한다."
 slug: "hellotriangle"
 date: "2026-11-19"
 dateBasis: "notion"

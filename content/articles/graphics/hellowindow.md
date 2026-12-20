@@ -1,6 +1,6 @@
 ---
 title: "D3D12HelloWorld_01_HelloWindow"
-description: "DXSample과 D3D12HelloWindow의 초기화, GPU 명령 기록·제출, 화면 표시와 펜스 동기화 과정을 살펴봅니다."
+description: "Microsoft에서 제공하는 HelloWindow 샘플부터 살펴보자. WinMain() 함수에서 시작해 창을 생성하고 배경색을 칠한 후 화면에 표시하기까지의 과정이다."
 slug: "hellowindow"
 date: "2026-11-17"
 dateBasis: "notion"

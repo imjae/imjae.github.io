@@ -1,6 +1,6 @@
 ---
 title: "Direct3D 12 · SwapChain과 Render Target View"
-description: "백 버퍼가 두 개일 때 GetBuffer로 얻은 리소스와 RTV 힙의 각 자리가 어떻게 연결되는지 살펴봅니다."
+description: "백 버퍼를 두 개 생성했다면 어느 쪽에 배경색을 칠해 주어야 할까? GetBuffer()로 얻어 온 리소스와 RTV 힙의 각 자리가 어떻게 연결되는지 살펴보자."
 slug: "d3d12-swap-chain-rtv"
 date: "2026-12-20"
 dateBasis: "authored"
