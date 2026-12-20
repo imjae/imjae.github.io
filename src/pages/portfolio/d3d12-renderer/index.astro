@@ -4,7 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { seriesEntryTitle, seriesTitle } from '../../../data/site';
 import { articleUrl, getArticles } from '../../../lib/articles';
 
-const description = 'C++과 HLSL로 만드는 Windows용 Direct3D 12 렌더러입니다. 프레임 동기화와 인스턴싱을 구현하고 같은 장면에서 성능을 비교합니다.';
+const description = 'C++과 HLSL로 만드는 Windows용 Direct3D 12 렌더러이다. 삼각형을 하나 그린 후 인덱스 버퍼를 사용해 사각형까지 그려 보았다.';
 const articles = (await getArticles()).filter(article => article.data.project === 'd3d12-renderer');
 const sections = [
   { id: 'samples', series: 'd3d12-hello-world' },
@@ -22,7 +22,9 @@ const devlogs = articles.filter(article => !sections.some(section => section.ser
     <a class="back-link" href="/portfolio/">← 포트폴리오</a>
     <h1>D3D12 Renderer</h1>
     <p>{description}</p>
-    <p>AI 바이브 코딩 없이 렌더러의 설계, 구현, 디버깅을 직접 합니다.</p>
+    <p>현재는 Render() 함수 마지막에 WaitForGPU() 함수를 호출해 GPU의 작업이 끝날 때까지 기다려 준다. 그렇다면 이때 CPU가 다음 프레임의 명령을 미리 기록해 두면 어떨까?</p>
+    <p>프레임 동기화 방식에 따라 CPU가 기다리는 시간이 어떻게 달라지는지 살펴보자. 그리고 같은 장면에서 인스턴싱을 적용하기 전과 후의 명령 기록 시간도 비교해 보기로 한다.</p>
+    <p>AI 바이브 코딩 없이 렌더러의 설계와 구현, 디버깅은 직접 한다.</p>
     <a class="source-link" href="https://github.com/imjae/d3d12-renderer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
     <nav class="post-nav" aria-label="D3D12 Renderer 글 목록">
       <a href="#renderer-posts">개발 기록</a>
@@ -57,6 +59,7 @@ const devlogs = articles.filter(article => !sections.some(section => section.ser
   ))}
 </BaseLayout>
 <style>
+  .page-intro p { line-height: 1.75; word-break: keep-all; text-wrap: pretty; }
   .back-link, .source-link { display: inline-block; color: var(--green); }
   .back-link { margin-bottom: 16px; font-size: 14px; }
   .source-link { margin-top: 12px; font-size: 15px; }
