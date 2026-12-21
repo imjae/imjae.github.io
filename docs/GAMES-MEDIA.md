@@ -1,12 +1,13 @@
 # Games 표지
 
-앨범의 이름은 DCB, 도형 공방, 던전 탐사로 정했다. 도형 공방과 던전 탐사는 사용자가 설명한 기획을 구분하기 위한 간단한 제목이며, 게임의 완성도나 세부 규칙을 뜻하지 않는다.
+앨범의 이름은 DCB, 도형 공방, 던전 탐사, OMS (OhMySticky)로 정했다. 도형 공방과 던전 탐사는 사용자가 설명한 기획을 구분하기 위한 간단한 제목이며, 게임의 완성도나 세부 규칙을 뜻하지 않는다.
 
 | 게임 | 사용 파일 | 출처 |
 | --- | --- | --- |
 | DCB | `public/media/games/dcb.webp` | 기존 공개 이미지 `src/assets/home/dcb-shrine.png`의 4:3 크롭. 실제 개발 화면이며 외부·재사용 자산이 포함된 프로젝트의 장면이다. |
 | 도형 공방 | `public/media/games/shape-workshop.webp` | 내장 imagegen으로 만든 콘셉트 표지. 실제 게임 화면이 아니다. |
 | 던전 탐사 | `public/media/games/dungeon-exploration-pixel.webp` | 기존 콘셉트 표지를 내장 imagegen으로 다시 그린 픽셀 아트. 실제 게임 화면이 아니다. |
+| OMS (OhMySticky) | `public/media/games/oms.svg` | 2026-12-21 프로젝트명으로 구성한 SVG 표지. AI 보조로 작성했으며 게임 원화와 기획서 본문은 포함하지 않는다. |
 
 생성일: 2026-10-30. CLI나 외부 이미지 검색 없이 내장 imagegen을 사용했다. 생성한 두 이미지는 960×720 WebP로 변환했다. 상세 진입 화면의 캡션과 이미지 대체 텍스트에도 출처를 구분한다. 기획 본문·캐릭터·플레이 결과를 새로 만들지 않았다.
 

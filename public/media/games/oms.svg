@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-label="OMS (OhMySticky)">
+  <defs>
+    <radialGradient id="ink" cy="33%" r="82%">
+      <stop stop-color="#294442"/>
+      <stop offset="1" stop-color="#0a1c21"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#d4ae71"/>
+      <stop offset=".4" stop-color="#f9e7b9"/>
+      <stop offset="1" stop-color="#d0a464"/>
+    </linearGradient>
+    <g id="rule" fill="#d5b47a">
+      <path d="M94-1h349v2H94zm423 0h349v2H517z"/>
+      <path d="m480-11 11 11-11 11-11-11zm-24 7 4 4-4 4-4-4zm48 0 4 4-4 4-4-4z"/>
+    </g>
+  </defs>
+  <path fill="url(#ink)" d="M0 0h960v720H0z"/>
+  <use href="#rule" y="158"/>
+  <use href="#rule" y="562"/>
+  <text x="480" y="404" text-anchor="middle" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="256" font-weight="bold" letter-spacing="-9">OMS</text>
+  <text x="486" y="484" text-anchor="middle" fill="#f4e1bd" font-family="Georgia, 'Times New Roman', serif" font-size="52" letter-spacing="10">OhMySticky</text>
+</svg>

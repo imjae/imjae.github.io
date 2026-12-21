@@ -18,6 +18,12 @@ export const projects = [
       ],
     },
   },
+  {
+    id: 'oms', title: 'OMS (OhMySticky)', cover: '/media/games/oms.svg',
+    alt: '금색 OMS 글자 아래에 OhMySticky가 적힌 표지', credit: 'OMS (OhMySticky) · 프로젝트 표지',
+    description: 'Unity로 개발 중인 게임 프로젝트입니다.',
+    status: '개발 중', records: '/projects/oms/records/',
+  },
 ];
 
 export const findProject = id => projects.find(project => project.id === id);
